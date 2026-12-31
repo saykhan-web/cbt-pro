@@ -1,0 +1,956 @@
+/* ==========================================================================
+   E-Raport PDF 1:1 A4 Print & Preview Stylesheet
+   Pondok Pesantren Bustanul Ulum Panca Mukti
+   Exact A4 dimensions: 210mm x 297mm
+   ========================================================================== */
+
+.raport-preview-stage {
+    background: var(--bu-surface-subtle, #EFECE3);
+    border: 1px solid var(--bu-border, #D6D1C4);
+    border-radius: 12px;
+    padding: 16px 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.raport-preview-pages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.raport-page-shell {
+    position: relative;
+    box-shadow: 0 6px 24px rgba(18, 53, 44, 0.14);
+    background: #FFFFFF;
+    flex-shrink: 0;
+}
+
+/* Exact A4 sheet canvas */
+.bu-raport-page {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    background: #FFFFFF;
+    color: #000000;
+    font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
+    box-sizing: border-box;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    page-break-after: always;
+    break-after: page;
+}
+
+.bu-raport-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+}
+
+.bu-raport-page * {
+    box-sizing: border-box;
+    color: #000000;
+}
+
+.bu-raport-wm {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+.bu-raport-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+}
+
+.bu-ar {
+    font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+}
+
+/* ---------------- 1. SAMPUL RAPORT (1:1 SAMPUL RAPORT PONPES BU.docx) ---------------- */
+.bu-page-sampul .bu-raport-inner {
+    padding: 16mm 18mm 20mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bu-sampul-top {
+    text-align: center;
+    width: 100%;
+}
+
+.bu-sampul-logo {
+    width: 34mm;
+    height: 34mm;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 3.5mm;
+}
+
+.bu-sampul-yayasan {
+    font-size: 13pt;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    margin: 0 0 8mm;
+    text-transform: uppercase;
+}
+
+.bu-sampul-heading {
+    font-size: 16.5pt;
+    font-weight: 700;
+    margin: 0 0 3.5mm;
+    text-transform: uppercase;
+}
+
+.bu-sampul-pondok {
+    font-size: 15pt;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.bu-sampul-mid-space {
+    flex: 1;
+    min-height: 112mm;
+}
+
+.bu-sampul-meta {
+    width: 100%;
+    padding-left: 2mm;
+    margin-bottom: 18mm;
+}
+
+.bu-sampul-meta table {
+    border-collapse: collapse;
+    font-size: 12pt;
+    font-weight: 700;
+}
+
+.bu-sampul-meta td {
+    padding: 2.2mm 0;
+    vertical-align: top;
+}
+
+.bu-sampul-meta td.lbl {
+    width: 38mm;
+}
+
+.bu-sampul-meta td.sep {
+    width: 5mm;
+    text-align: center;
+}
+
+.bu-sampul-bottom {
+    text-align: center;
+    font-size: 12pt;
+    font-weight: 700;
+    line-height: 1.45;
+    text-transform: uppercase;
+}
+
+/* ---------------- KOP SURAT (Identitas & Nilai Hal 1) ---------------- */
+.bu-kop-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4mm;
+    padding: 2.5mm 0 2.5mm;
+    border-bottom: 2px solid #000000;
+}
+
+.bu-kop-wrap.has-top-border {
+    border-top: 1px solid #000000;
+}
+
+.bu-kop-logo {
+    width: 22mm;
+    height: 22mm;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.bu-kop-text {
+    flex: 1;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.bu-kop-line1 {
+    font-size: 11.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.bu-kop-line2 {
+    font-size: 14.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.bu-kop-line3 {
+    font-size: 11pt;
+    font-style: italic;
+}
+
+.bu-kop-line4 {
+    font-size: 10pt;
+    font-style: italic;
+}
+
+/* ---------------- 2. IDENTITAS PESERTA DIDIK (1:1 Identitas Raport BU.docx) ---------------- */
+.bu-page-identitas .bu-raport-inner {
+    padding: 9mm 14mm 12mm;
+    display: flex;
+    flex-direction: column;
+}
+
+.bu-identitas-title {
+    text-align: center;
+    font-size: 12pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 5mm 0 4.5mm;
+}
+
+.bu-identitas-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11pt;
+    line-height: 1.38;
+}
+
+.bu-identitas-table td {
+    padding: 1.25mm 0;
+    vertical-align: top;
+}
+
+.bu-identitas-table td.num {
+    width: 7mm;
+    text-align: left;
+}
+
+.bu-identitas-table td.lbl {
+    width: 55mm;
+}
+
+.bu-identitas-table td.sub-lbl {
+    padding-left: 5mm;
+}
+
+.bu-identitas-table td.sep {
+    width: 4mm;
+    text-align: center;
+}
+
+.bu-identitas-table td.val {
+    word-break: break-word;
+}
+
+.bu-identitas-footer {
+    margin-top: auto;
+    padding-top: 6mm;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 14mm;
+    font-size: 11pt;
+}
+
+.bu-foto-box {
+    width: 28mm;
+    height: 36mm;
+    border: 1px solid #444444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9pt;
+    color: #555555 !important;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.72);
+    margin-bottom: 4mm;
+}
+
+.bu-foto-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bu-identitas-sign {
+    width: 66mm;
+    line-height: 1.35;
+}
+
+.bu-sign-gap {
+    height: 19mm;
+}
+
+.bu-sign-name {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* ---------------- 3. DAFTAR NILAI HALAMAN 1 (1:1 Raport_Gabungan Hal 1) ---------------- */
+.bu-page-nilai1 .bu-raport-inner {
+    padding: 7mm 10mm 9mm;
+    display: flex;
+    flex-direction: column;
+}
+
+.bu-nilai-meta {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2mm 6mm;
+    padding: 2.2mm 2mm 2mm;
+    border-bottom: 1.2px solid #000000;
+    margin-bottom: 1.8mm;
+    font-size: 10.5pt;
+    line-height: 1.38;
+}
+
+.bu-nilai-exam-title {
+    text-align: center;
+    font-size: 11.5pt;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin: 0 0 2mm;
+    line-height: 1.2;
+}
+
+.bu-nilai-meta table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bu-nilai-meta td {
+    padding: 0.4mm 0;
+    vertical-align: top;
+}
+
+.bu-nilai-meta td.k {
+    width: 20mm;
+}
+
+.bu-nilai-meta td.k-r {
+    width: 28mm;
+}
+
+.bu-nilai-meta td.c {
+    width: 3.5mm;
+    text-align: center;
+}
+
+.bu-nilai-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid #000000;
+    table-layout: fixed;
+    font-size: 10pt;
+}
+
+.bu-nilai-table th,
+.bu-nilai-table td {
+    border: 1.1px solid #000000;
+    padding: 1.4mm 2mm;
+    vertical-align: middle;
+}
+
+.bu-nilai-table .col-terbilang { width: 25%; }
+.bu-nilai-table .col-angka { width: 8.5%; }
+.bu-nilai-table .col-kitabah { width: 24.5%; }
+.bu-nilai-table .col-raqm { width: 8.5%; }
+.bu-nilai-table .col-mapel { width: 27.5%; }
+.bu-nilai-table .col-no { width: 6%; }
+
+.bu-nilai-header-main {
+    font-size: 12pt;
+    font-weight: 700;
+    text-align: center;
+    padding: 1.8mm 2mm !important;
+}
+
+.bu-nilai-subbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10pt;
+    font-weight: 700;
+    padding: 0 3mm;
+}
+
+.bu-nilai-subbar-val {
+    display: inline-flex;
+    align-items: center;
+    gap: 5mm;
+    margin-left: 18mm;
+}
+
+.bu-nilai-colhead th {
+    font-size: 10pt;
+    font-weight: 700;
+    text-align: center;
+    padding: 1.6mm 1.5mm;
+}
+
+.bu-nilai-row td {
+    height: 10.8mm;
+    line-height: 1.24;
+}
+
+.bu-nilai-table.compact-rows .bu-nilai-row td {
+    height: 9.4mm;
+    font-size: 9.5pt;
+}
+
+.bu-cell-center {
+    text-align: center;
+}
+
+.bu-cell-ar-num {
+    text-align: center;
+    font-size: 12pt;
+    font-weight: 600;
+}
+
+.bu-cell-ar-word {
+    text-align: center;
+    font-size: 11.5pt;
+}
+
+.bu-cell-mapel {
+    text-align: right;
+    padding-right: 3mm !important;
+    font-size: 10.5pt;
+}
+
+.bu-cell-mapel .bu-ar {
+    font-size: 12pt;
+    font-weight: 700;
+}
+
+.bu-cell-no {
+    text-align: center;
+    font-weight: 700;
+    font-size: 10.5pt;
+}
+
+.bu-row-avg td {
+    font-weight: 600;
+    height: 12.5mm;
+}
+
+.bu-row-rank td {
+    text-align: right;
+    padding: 2mm 4mm !important;
+    font-size: 11pt;
+    font-weight: 700;
+}
+
+.bu-row-promo td {
+    padding: 2.2mm 3.5mm !important;
+    font-size: 10.5pt;
+    font-weight: 700;
+}
+
+.bu-promo-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4mm;
+}
+
+/* ---------------- 4. NILAI HALAMAN 2 (1:1 Raport_Gabungan Hal 2) ---------------- */
+.bu-page-nilai2 .bu-raport-inner {
+    padding: 20mm 10mm 16mm;
+    display: flex;
+    flex-direction: column;
+}
+
+.bu-ekskul-table,
+.bu-kepribadian-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid #000000;
+    table-layout: fixed;
+    font-size: 10.5pt;
+}
+
+.bu-ekskul-table th,
+.bu-ekskul-table td,
+.bu-kepribadian-table th,
+.bu-kepribadian-table td {
+    border: 1.2px solid #000000;
+    padding: 2.2mm 2.5mm;
+    vertical-align: middle;
+}
+
+.bu-ekskul-title {
+    text-align: center;
+    font-size: 12pt;
+    font-weight: 700;
+    padding: 2.4mm !important;
+}
+
+.bu-ekskul-row td {
+    height: 11.5mm;
+}
+
+.bu-kepribadian-table {
+    margin-top: 9mm;
+}
+
+.bu-kepribadian-head th {
+    text-align: center;
+    font-size: 11pt;
+    font-weight: 700;
+    padding: 2.2mm !important;
+}
+
+.bu-sublist-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none !important;
+}
+
+.bu-sublist-table td {
+    border: none !important;
+    padding: 1.3mm 1.5mm !important;
+    font-size: 10.5pt;
+    font-weight: 700;
+}
+
+.bu-sublist-table td.v { width: 32%; text-align: left; }
+.bu-sublist-table td.c { width: 6%; text-align: center; }
+.bu-sublist-table td.l { width: 34%; text-align: right; }
+.bu-sublist-table td.a { width: 28%; text-align: right; font-size: 11.5pt; }
+
+.bu-pesan-cell {
+    height: 14mm;
+    text-align: center;
+    font-size: 10.5pt;
+}
+
+.bu-pesan-label {
+    text-align: right;
+    font-size: 11pt;
+    font-weight: 700;
+    padding-right: 4mm !important;
+}
+
+.bu-nilai2-signs {
+    margin-top: 15mm;
+    padding: 0 8mm;
+    font-size: 11pt;
+    line-height: 1.4;
+}
+
+.bu-signs-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10mm;
+}
+
+.bu-sign-col {
+    width: 66mm;
+    text-align: center;
+}
+
+.bu-sign-col-right {
+    width: 72mm;
+    text-align: left;
+}
+
+.bu-sign-bottom-row {
+    margin-top: 10mm;
+    display: grid;
+    grid-template-columns: 44mm 1fr 44mm;
+    align-items: end;
+    gap: 4mm;
+}
+
+.bu-sign-bottom {
+    text-align: center;
+}
+
+.bu-sign-bottom-spacer {
+    min-height: 1px;
+}
+
+.bu-raport-qr-slot {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+}
+
+.bu-raport-qr-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.8mm 2.2mm 1.6mm;
+    border: 0.35mm solid #334155;
+    border-radius: 1.8mm;
+    background: rgba(255, 255, 255, 0.96);
+    max-width: 42mm;
+}
+
+.bu-raport-qr-frame {
+    position: relative;
+    width: 24mm;
+    height: 24mm;
+    background: #FFFFFF;
+    padding: 0.8mm;
+    box-sizing: border-box;
+}
+
+.bu-raport-qr-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.bu-raport-qr-logo-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 5.4mm;
+    height: 5.4mm;
+    background: #FFFFFF;
+    border-radius: 1.2mm;
+    padding: 0.55mm;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 0.35mm #FFFFFF;
+}
+
+.bu-raport-qr-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.bu-raport-qr-title {
+    margin-top: 1.2mm;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 6.4pt;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0F172A !important;
+    letter-spacing: 0.15px;
+}
+
+.bu-raport-qr-code {
+    margin-top: 0.5mm;
+    font-family: ui-monospace, 'Courier New', monospace;
+    font-size: 5.7pt;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #1E293B !important;
+    word-break: break-all;
+}
+
+.bu-raport-qr-hint {
+    margin-top: 0.4mm;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 5.3pt;
+    line-height: 1.15;
+    color: #475569 !important;
+}
+
+/* ---------------- UPLOAD & LIVE PREVIEW BOXES (Pengaturan E-Raport) ---------------- */
+.bu-asset-upload-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--bu-border, #D6D1C4);
+    border-radius: 8px;
+    background: var(--bu-canvas, #F6F5F0);
+}
+
+.bu-asset-upload-box.compact {
+    align-items: center;
+    height: 100%;
+}
+
+.bu-asset-preview-wm {
+    position: relative;
+    width: 76px;
+    height: 108px;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--bu-border-strong, #B8B1A0);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bu-asset-preview-wm img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.15s ease;
+}
+
+.bu-asset-wm-sample {
+    position: relative;
+    z-index: 1;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #1C2420;
+    background: rgba(255, 255, 255, 0.75);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.bu-asset-preview-logo {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--bu-border-strong, #B8B1A0);
+    border-radius: 6px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bu-asset-preview-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.bu-asset-controls {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ---------------- LANDSCAPE A4 PAGES (Buku Leger & Rekap Nilai) ---------------- */
+.bu-raport-page.bu-page-landscape {
+    width: 297mm;
+    height: 210mm;
+}
+
+.bu-page-doc-landscape .bu-raport-inner {
+    padding: 8mm 11mm 9mm;
+    display: flex;
+    flex-direction: column;
+}
+
+.bu-doc-kop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5mm;
+    padding-bottom: 2.5mm;
+    border-bottom: 2.5px double #000000;
+    margin-bottom: 3mm;
+}
+
+.bu-doc-kop img {
+    width: 19mm;
+    height: 19mm;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.bu-doc-kop-center {
+    flex: 1;
+    text-align: center;
+    line-height: 1.22;
+}
+
+.bu-doc-kop-l1 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.bu-doc-kop-l2 {
+    font-size: 13.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.bu-doc-kop-l3 {
+    font-size: 9.5pt;
+    font-style: italic;
+}
+
+.bu-doc-title-block {
+    text-align: center;
+    margin-bottom: 3mm;
+}
+
+.bu-doc-title {
+    font-size: 11.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin: 0;
+}
+
+.bu-doc-subtitle {
+    font-size: 9.5pt;
+    margin-top: 1mm;
+}
+
+.bu-doc-meta-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 8mm;
+    margin-bottom: 3mm;
+    font-size: 9.5pt;
+}
+
+.bu-doc-meta-grid table {
+    border-collapse: collapse;
+}
+
+.bu-doc-meta-grid td {
+    padding: 0.5mm 1.5mm 0.5mm 0;
+    vertical-align: top;
+}
+
+.bu-doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1.5px solid #000000;
+    font-size: 8.5pt;
+    table-layout: auto;
+}
+
+.bu-doc-table th,
+.bu-doc-table td {
+    border: 1px solid #000000;
+    padding: 1.4mm 1.4mm;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.bu-doc-table th {
+    background-color: #EFECE3 !important;
+    font-weight: 700;
+}
+
+.bu-doc-table.bu-leger-dense {
+    font-size: 7.4pt;
+}
+
+.bu-doc-table.bu-leger-dense th,
+.bu-doc-table.bu-leger-dense td {
+    padding: 1mm 0.8mm;
+}
+
+.bu-doc-table td.name-col {
+    text-align: left;
+    padding-left: 2.5mm;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.bu-doc-table td.avg-col {
+    font-weight: 700;
+    background-color: #F6F5F0 !important;
+}
+
+.bu-doc-table td.rank-col {
+    font-weight: 700;
+    background-color: #E4EFEA !important;
+}
+
+.bu-doc-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6mm;
+    margin-top: 2.5mm;
+    font-size: 8.8pt;
+}
+
+.bu-doc-signs {
+    margin-top: auto;
+    padding-top: 6mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8mm;
+    font-size: 9.5pt;
+    line-height: 1.35;
+}
+
+.bu-doc-sign-box {
+    min-width: 64mm;
+    text-align: center;
+}
+
+.bu-doc-sign-space {
+    height: 16mm;
+}
+
+.bu-doc-page-num {
+    margin-top: 2mm;
+    text-align: right;
+    font-size: 7.8pt;
+    color: #444444 !important;
+}
+
+/* ---------------- PRINT MODE (@page exact A4, zero app chrome) ---------------- */
+#buRaportPrintHost {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    body.bu-printing-raport > *:not(#buRaportPrintHost) {
+        display: none !important;
+    }
+
+    body.bu-printing-raport #buRaportPrintHost {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body.bu-printing-raport .bu-raport-page {
+        margin: 0 !important;
+        box-shadow: none !important;
+    }
+}

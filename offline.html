@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#12352C">
+    <title>Sedang Offline - Bank Soal Bustanul Ulum</title>
+    <link rel="icon" type="image/png" href="/cbt-pro/icons/favicon-64.png">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #F6F5F0;
+            color: #1C2420;
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+        main {
+            max-width: 420px;
+            width: 100%;
+            background: #FFFFFF;
+            border: 1px solid #D6D1C4;
+            border-top: 3px solid #12352C;
+            border-radius: 12px;
+            padding: 28px 24px;
+            text-align: center;
+        }
+        img {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 1.35rem;
+            color: #12352C;
+        }
+        p {
+            margin: 0 0 20px 0;
+            color: #4A5550;
+            line-height: 1.55;
+            font-size: 0.95rem;
+        }
+        button {
+            min-height: 44px;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: 1px solid #12352C;
+            background: #12352C;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:focus-visible {
+            outline: 2px solid #9A3412;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <img src="/cbt-pro/icons/logo-source.png" width="72" height="72" alt="Logo Pondok Pesantren Bustanul Ulum">
+        <h1>Koneksi Internet Terputus</h1>
+        <p>Aplikasi Bank Soal membutuhkan koneksi internet untuk memuat dan menyimpan data ke server Madrasah. Periksa jaringan Anda lalu coba lagi.</p>
+        <button type="button" onclick="window.location.reload()">Muat Ulang Halaman</button>
+    </main>
+</body>
+</html>
